@@ -1,0 +1,199 @@
+/* ==========================================================
+   NEURAL BRAIN — futuristic 3D glass skin for Obsidian
+   Turn off: Settings > Appearance > CSS snippets > neural-brain
+   ========================================================== */
+
+body.theme-dark {
+  --nb-cyan: #38e8ff;
+  --nb-violet: #a855f7;
+  --nb-blue: #3b82f6;
+  --nb-glass: rgba(8, 12, 30, 0.34);
+  --nb-glass-strong: rgba(8, 11, 26, 0.55);
+  --nb-edge: rgba(56, 232, 255, 0.18);
+  --nb-glow: 0 0 18px rgba(56, 232, 255, 0.35);
+
+  --background-primary: var(--nb-glass);
+  --background-primary-alt: rgba(18, 24, 52, 0.55);
+  --background-secondary: var(--nb-glass-strong);
+  --background-secondary-alt: rgba(14, 18, 40, 0.75);
+  --background-modifier-border: var(--nb-edge);
+  --background-modifier-hover: rgba(56, 232, 255, 0.08);
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --tab-container-background: transparent;
+  --ribbon-background: rgba(5, 7, 18, 0.6);
+  --interactive-accent: var(--nb-cyan);
+  --interactive-accent-hover: #7df3ff;
+  --text-accent: var(--nb-cyan);
+  --text-accent-hover: #a5f8ff;
+  --text-normal: #dbe7ff;
+  --text-muted: #8ea3c9;
+  --text-selection: rgba(168, 85, 247, 0.35);
+  --caret-color: var(--nb-cyan);
+  --h1-color: #ffffff;
+  --h2-color: #c9f6ff;
+  --h3-color: #d8c2ff;
+}
+
+/* ---------- living neural background ---------- */
+body.theme-dark .app-container {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(168, 85, 247, 0.22), transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgba(56, 232, 255, 0.16), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(59, 130, 246, 0.10), transparent 70%),
+    #04050d;
+}
+body.theme-dark .app-container::after {           /* slow breathing aura */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(56, 232, 255, 0.08), transparent 60%);
+  animation: nb-breathe 7s ease-in-out infinite;
+}
+@keyframes nb-breathe { 0%,100% { opacity: .35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+
+body.theme-dark .workspace,
+body.theme-dark .horizontal-main-container { background: transparent; }
+
+/* ---------- 3D glass panes ---------- */
+body.theme-dark .workspace-split.mod-root,
+body.theme-dark .workspace-split.mod-left-split,
+body.theme-dark .workspace-split.mod-right-split {
+  background: transparent;
+}
+body.theme-dark .workspace-leaf-content,
+body.theme-dark .workspace-split.mod-sidedock .workspace-tabs {
+  backdrop-filter: blur(3px) saturate(140%);
+  -webkit-backdrop-filter: blur(3px) saturate(140%);
+}
+body.theme-dark .workspace-split.mod-root .workspace-tabs .workspace-leaf {
+  margin: 6px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--nb-edge);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.85),      /* depth */
+    0 0 0 1px rgba(168, 85, 247, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),    /* top light edge */
+    inset 0 0 40px rgba(56, 232, 255, 0.04);
+  animation: nb-edge-pulse 6s ease-in-out infinite;
+}
+@keyframes nb-edge-pulse {
+  0%,100% { border-color: rgba(56, 232, 255, 0.14); }
+  50%     { border-color: rgba(168, 85, 247, 0.35); }
+}
+body.theme-dark .workspace-leaf.mod-active {
+  box-shadow:
+    0 30px 70px -20px rgba(0, 0, 0, 0.9),
+    0 0 28px rgba(56, 232, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- tabs & ribbon ---------- */
+body.theme-dark .workspace-tab-header.is-active {
+  background: linear-gradient(180deg, rgba(56, 232, 255, 0.14), rgba(168, 85, 247, 0.06));
+  box-shadow: inset 0 -2px 0 var(--nb-cyan), var(--nb-glow);
+  border-radius: 10px 10px 0 0;
+}
+body.theme-dark .workspace-tab-header-inner-title { letter-spacing: .02em; }
+body.theme-dark .side-dock-ribbon-action:hover,
+body.theme-dark .clickable-icon:hover {
+  color: var(--nb-cyan);
+  filter: drop-shadow(0 0 6px var(--nb-cyan));
+}
+
+/* ---------- headings: holographic ---------- */
+body.theme-dark .markdown-rendered h1,
+body.theme-dark .HyperMD-header-1 {
+  background: linear-gradient(90deg, #ffffff, var(--nb-cyan) 45%, var(--nb-violet));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(56, 232, 255, 0.35));
+}
+body.theme-dark .markdown-rendered h2,
+body.theme-dark .HyperMD-header-2 { text-shadow: 0 0 12px rgba(56, 232, 255, 0.35); }
+body.theme-dark .markdown-rendered h3,
+body.theme-dark .HyperMD-header-3 { text-shadow: 0 0 10px rgba(168, 85, 247, 0.35); }
+
+/* ---------- links = synapses ---------- */
+body.theme-dark a.internal-link,
+body.theme-dark .cm-hmd-internal-link {
+  color: var(--nb-cyan);
+  text-decoration: none;
+  text-shadow: 0 0 8px rgba(56, 232, 255, 0.45);
+  transition: text-shadow .25s, color .25s;
+}
+body.theme-dark a.internal-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 6px var(--nb-cyan), 0 0 18px var(--nb-violet);
+}
+
+/* ---------- floating cards (callouts, embeds, code, tables) ---------- */
+body.theme-dark .callout,
+body.theme-dark .markdown-embed,
+body.theme-dark .markdown-rendered pre,
+body.theme-dark .markdown-rendered table {
+  background: rgba(14, 20, 46, 0.55);
+  border: 1px solid var(--nb-edge);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: perspective(900px) translateZ(0);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+body.theme-dark .callout:hover,
+body.theme-dark .markdown-embed:hover,
+body.theme-dark .markdown-rendered pre:hover {
+  transform: perspective(900px) rotateX(2deg) translateY(-4px);
+  box-shadow: 0 28px 50px -18px rgba(0, 0, 0, 0.95), 0 0 24px rgba(56, 232, 255, 0.18);
+}
+
+/* ---------- sidebar file tree ---------- */
+body.theme-dark .nav-file-title.is-active,
+body.theme-dark .tree-item-self.is-active {
+  background: linear-gradient(90deg, rgba(56, 232, 255, 0.18), transparent);
+  box-shadow: inset 2px 0 0 var(--nb-cyan);
+  color: #ffffff;
+}
+body.theme-dark .tree-item-self:hover { background: rgba(168, 85, 247, 0.10); }
+
+/* ---------- editor details ---------- */
+body.theme-dark .cm-cursor { border-left: 2px solid var(--nb-cyan) !important; box-shadow: 0 0 8px var(--nb-cyan); }
+body.theme-dark .cm-active { background: rgba(56, 232, 255, 0.04); }
+body.theme-dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--nb-cyan), var(--nb-violet));
+  border-radius: 8px; border: 3px solid transparent; background-clip: padding-box;
+}
+
+/* ---------- modals & command palette ---------- */
+body.theme-dark .modal,
+body.theme-dark .prompt,
+body.theme-dark .menu {
+  background: rgba(8, 11, 28, 0.78);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(56, 232, 255, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.95), 0 0 40px rgba(168, 85, 247, 0.2);
+}
+body.theme-dark .suggestion-item.is-selected {
+  background: linear-gradient(90deg, rgba(56, 232, 255, 0.2), rgba(168, 85, 247, 0.12));
+}
+
+/* ---------- graph view = glowing neurons ---------- */
+body.theme-dark .graph-view.color-fill            { color: #38e8ff; }
+body.theme-dark .graph-view.color-fill-focused    { color: #ffffff; }
+body.theme-dark .graph-view.color-fill-highlight  { color: #a855f7; }
+body.theme-dark .graph-view.color-fill-tag        { color: #c084fc; }
+body.theme-dark .graph-view.color-fill-attachment { color: #60a5fa; }
+body.theme-dark .graph-view.color-fill-unresolved { color: #475569; }
+body.theme-dark .graph-view.color-line            { color: rgba(125, 243, 255, 0.28); }
+body.theme-dark .graph-view.color-line-highlight  { color: #a855f7; }
+body.theme-dark .graph-view.color-arrow           { color: #38e8ff; }
+body.theme-dark .graph-view.color-circle          { color: #a855f7; }
+body.theme-dark .graph-view.color-text            { color: #cfe9ff; }
+body.theme-dark .workspace-leaf-content[data-type="graph"] .view-content,
+body.theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content {
+  background: radial-gradient(circle at 50% 50%, rgba(56, 232, 255, 0.10), rgba(4, 5, 13, 0.4) 70%);
+}
+
+/* ---------- respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.theme-dark *, body.theme-dark .app-container::after { animation: none !important; transition: none !important; }
+}

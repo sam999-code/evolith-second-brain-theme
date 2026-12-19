@@ -1,0 +1,10 @@
+{
+  "id": "evolith-second-brain",
+  "name": "Evolith Second Brain",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Your whole vault as a living 3D glass brain: notes on a real human cortex, links as synapses, regions per folder, slow-motion nerve impulses, heartbeat and time-travel background, search and fly-to.",
+  "author": "Salim Abo Jamra",
+  "authorUrl": "https://salimabojamra.dev",
+  "isDesktopOnly": true
+}
