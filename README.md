@@ -6,6 +6,8 @@ Turn any Obsidian vault into a **living 3D glass brain**.
 
 Every note sits on the surface of a real human cortex, every link is a glowing synapse, and each main part of your vault gets its own brain region. Slow-motion electricity travels between the regions, the whole scene beats with a calm heartbeat, and the background flies forward like time travel.
 
+New here? Read the plain-language guide: **[How it works](docs/HOW-IT-WORKS.md)**.
+
 ## What you get
 
 | Feature | What it does |
